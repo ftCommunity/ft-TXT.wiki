@@ -46,11 +46,11 @@ At this moment you need to press RETURN. Otherwise the TXT will continue to boot
 Now enter:
 
 ```
-    setenv loadsduimg=fatload mmc 0 0x80200000 uImage
-    setenv loadsddtb=fatload mmc 0 0x80F00000 am335x-kno_txt.dtb
-    setenv setsdargs=setenv bootargs fbtft_device.name=txt_ili9341 fbtft_device.fps=10 console=ttyO0,115200 root=/dev/mmcblk0p2 rw rootwait quiet
-    setenv bootboth=run reset_wl18xx; mtdparts default; nand read 0x80200000 NAND.uImage; nand read 0x80F00000 NAND.dtb; setenv bootargs fbtft_device.name=txt_ili9341 fbtft_device.fps=10 console=ttyO0,115200 ubi.mtd=10 root=ubi0:rootfs rootfstype=ubifs rootwait quiet; run loadsduimg loadsddtb setsdargs; fdt addr 0x80F00000; run opp; bootm 0x80200000 - 0x80F00000
-    setenv bootcmd=run bootboth
+    setenv loadsduimg "fatload mmc 0 0x80200000 uImage"
+    setenv loadsddtb "fatload mmc 0 0x80F00000 am335x-kno_txt.dtb"
+    setenv setsdargs "setenv bootargs fbtft_device.name=txt_ili9341 fbtft_device.fps=10 console=ttyO0,115200 root=/dev/mmcblk0p2 rw rootwait quiet"
+    setenv bootboth "run reset_wl18xx; mtdparts default; nand read 0x80200000 NAND.uImage; nand read 0x80F00000 NAND.dtb; setenv bootargs fbtft_device.name=txt_ili9341 fbtft_device.fps=10 console=ttyO0,115200 ubi.mtd=10 root=ubi0:rootfs rootfstype=ubifs rootwait quiet; run loadsduimg loadsddtb setsdargs; fdt addr 0x80F00000; run opp; bootm 0x80200000 - 0x80F00000"
+    setenv bootcmd "run bootboth"
     saveenv
     run bootcmd
 ```
